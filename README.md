@@ -54,6 +54,14 @@ chmod +x update.sh
 python3 -m pip install -r requirements.txt
 ```
 
+Google Calendar APIを使う場合は、Google Cloud ConsoleでOAuthクライアントを作成し、ダウンロードした認証ファイルを次の名前でこのフォルダに置きます。
+
+```text
+credentials.json
+```
+
+`credentials.json` は秘密情報なので、GitHubには上げないでください。
+
 ## 4. MacBookからGitHubへ送る方法
 
 変更をGitHubへ送るには、MacBook側で次を実行します。
@@ -86,6 +94,10 @@ Pythonプログラムを実行したい場合は、必要なタイミングで�
 ```bash
 python3 main.py
 ```
+
+現在の `main.py` は、Google Calendarから今日を含む直近3日間の予定を取得して表示します。初回実行時はGoogleアカウントの認証が必要です。認証が成功すると `token.json` が作成され、次回以降はその認証情報を使います。
+
+`token.json` も秘密情報なので、GitHubには上げないでください。
 
 更新後に続けて実行したい場合だけ、次のように `--run` を付けます。
 
