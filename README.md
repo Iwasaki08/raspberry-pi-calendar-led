@@ -70,7 +70,7 @@ python3 -m pip install -r requirements.txt
 
 引数を省略した場合は、日時付きのメッセージで自動コミットします。変更がない場合はcommitをスキップし、pushだけ実行します。
 
-## 5. Raspberry Piで最新版を取得して実行する方法
+## 5. Raspberry Piで最新版を取得する方法
 
 Raspberry Pi側で、プロジェクトフォルダに移動して実行します。
 
@@ -79,7 +79,19 @@ cd <リポジトリ名>
 ./update.sh
 ```
 
-このスクリプトは、GitHubから最新版を取得してから `python3 main.py` を実行します。
+このスクリプトは、GitHubから最新版のファイルを取得してRaspberry Pi内のフォルダに保存します。通常は `main.py` を自動実行しません。
+
+Pythonプログラムを実行したい場合は、必要なタイミングで次を実行します。
+
+```bash
+python3 main.py
+```
+
+更新後に続けて実行したい場合だけ、次のように `--run` を付けます。
+
+```bash
+./update.sh --run
+```
 
 ## 6. よくあるエラーと対処法
 
@@ -159,4 +171,10 @@ chmod +x update.sh
 ```bash
 ./send.sh "LED表示処理を修正"
 ./update.sh
+```
+
+Raspberry Pi側でプログラムも実行したい場合は、次のように実行します。
+
+```bash
+python3 main.py
 ```
